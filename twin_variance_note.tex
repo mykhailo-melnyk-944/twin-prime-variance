@@ -1,0 +1,509 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+\numberwithin{equation}{section}
+\newtheorem*{claim}{Claim (formal derivation)}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\Sg}{\mathfrak{S}_2}
+\newcommand{\Hp}{H'}
+\newcommand{\e}{\mathrm{e}}
+
+\title{The second-order term in the variance of twin-prime counts\\ in short windows: a formal derivation and numerical checks}
+\author{Mykhailo Melnyk
+  % TODO: author to confirm affiliation
+  % \\[2pt]\small Tomas Bata University in Zl\'{\i}n, Faculty of Applied Informatics,\\
+  % \small Nad Str\'an\v{e}mi 4511, 760 05 Zl\'{\i}n, Czech Republic
+}
+\date{Version 1, December 2026\\[2pt]
+  \small Compiled \today. Licensed under
+  \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Let $\Sigma(H)=\sum_{h\le H}(1-h/H)\bigl(r(h)-1\bigr)$, where $r(h)$ is the singular series of
+$\{0,2,h,h+2\}$ divided by $\Sg^2$. Under a uniform Hardy--Littlewood conjecture this sum controls the
+variance of the number of twin-prime pairs in a window of length $H$. Its leading term
+$-(\log \Hp)^2/(4\Sg)$, $\Hp=H/6$, is known. We give a formal derivation of the next two terms,
+$\Sigma(H)=-(\log \Hp)^2/(4\Sg)+b\log \Hp+c+o(1)$ with
+$b=-(2\gamma-1+\log 24\pi)/(2\Sg)=-1.6954991$ and an explicit $c=-3.0425276$. The derivation is not a proof.
+Without any fitted parameter the formula agrees with exact values of $\Sigma(H)$ for
+$10^8\le H\le10^9$ to within $0.0021$, and with published values for $H=10^8,\dots,10^{11}$ to within
+$0.0011$. The resulting variance law reproduces the empirical formula of Rios for windows
+$[n^2,(n+1)^2)$, and we compare it with all twin pairs below $10^{10}$.
+\end{abstract}
+
+\section{Introduction}
+
+Let $N(x,H)$ be the number of twin-prime pairs $(n,n+2)$ with $x<n\le x+H$. How large is the variance of
+$N(x,H)$ compared with its mean? The question was asked by Y.~Jiang on MathOverflow (question 515950,
+\url{https://mathoverflow.net/questions/515950}, October 2026). We have not been able to open the thread
+and know it only from [M1, v2, \S1]: there J.~Jackson derived the leading term heuristically, compared it
+with twin-prime counts up to $10^{13}$, and noted that a secondary term would require a
+Montgomery--Soundararajan-type evaluation of the transition range of moduli $q\asymp H$, which he had not
+carried out.
+
+Under a uniform Hardy--Littlewood conjecture the ratio $\operatorname{Var}N/\mathbb{E}N$ reduces to the
+weighted sum of singular series $\Sigma(H)$ of Section~\ref{sec:setting}, and it tends to $1-\theta^2/2$
+for windows $H=x^\theta$. Rios [R] stated the general rule $1-\delta^k/k!$, gave an exact Fourier identity
+for the sum, and computed $\Sigma(H)$ up to $H=10^{11}$; a fit on $10^4\le H\le 10^{10}$ gives the second
+coefficient only numerically, and turns it into an empirical formula for the variance in the windows
+$[n^2,(n+1)^2)$ [R, \S4, (3)], which he checked against twin-prime counts near $n=10^6$. Merdy proposed a
+proof of the leading term with error $O(\log H(\log\log 3H)^4)$ [M1], and in [M2] split the sum into
+cumulants: the two- and three-point parts contribute only to the coefficient of $\log H$, and he writes that
+the $\log H$ coefficient of the remaining four-point part ``is not determined'' at present [M2, \S1, \S5].
+
+\paragraph{What is new.}
+\begin{enumerate}
+\item A closed form for the second-order coefficient, $b=-(2\gamma-1+\log24\pi)/(2\Sg)$, and an explicit
+constant $c$, obtained by a \emph{formal derivation}, not a proof
+(Sections~\ref{sec:result}--\ref{sec:outline}, Appendix~\ref{app}).
+\item A prediction, through [M2], of the $\log H$ coefficient of the four-point part $P+K_4$:
+$+0.0891542$ in the normalisation of [M2] (Section~\ref{sec:result}).
+\item The analytic formula reproduces the empirical formula (3) of Rios: the coefficients agree to within
+the accuracy of his fit (Section~\ref{sec:rios}).
+\end{enumerate}
+
+\paragraph{What is not new.} The leading term is due to Jackson (on MathOverflow, as reported in [M1]),
+Rios [R] and Merdy [M1]. The diagonal term $-\rho$ in the variance is in [R, (2)]. A comparison with
+twin-prime counts as such is not new either: Rios already compared his formula with counts near $n=10^6$.
+Our contribution there is a systematic check of the variance law over $H=10^2,\dots,10^7$ on $x\le10^{10}$,
+in two ranges of $x$ (Section~\ref{sec:data}), and of the asymptotic formula against exact values of
+$\Sigma(H)$ with nothing fitted (Section~\ref{sec:numerics}).
+
+\section{Setting}\label{sec:setting}
+
+Let $L=\log x$ and $\Sg=2C_2=1.3203236$. A uniform Hardy--Littlewood conjecture for the four-tuples
+$\{n,n+2,n+h,n+h+2\}$, averaged over $x$, gives
+\begin{equation}\label{eq:var}
+\frac{\operatorname{Var}N}{\mathbb{E}N}=1-\rho+2\rho\,\Sigma(H),\qquad
+\rho=\frac{\mathbb{E}N}{H}\approx\frac{\Sg}{L^2},
+\end{equation}
+\begin{equation}\label{eq:sigma}
+\Sigma(H)=\sum_{h\le H}\Bigl(1-\frac hH\Bigr)\bigl(r(h)-1\bigr),\qquad
+r(h)=\frac{\mathfrak{S}(\{0,2,h,h+2\})}{\Sg^{2}}.
+\end{equation}
+The term $-\rho$ is the diagonal contribution $\sum_n p_n(1-p_n)=\mathbb{E}N\,(1-\rho)$; it also appears
+in [R, (2)]. The local factors at $p=2,3$ vanish unless $6\mid h$, and a direct computation of the local
+factors gives
+\begin{equation}\label{eq:r}
+r(h)=6C\prod_{\substack{p\mid h\\ p\ge5}}\frac{p-2}{p-4}\prod_{\substack{p\mid h^2-4\\ p\ge5}}\frac{p-3}{p-4}
+\quad(6\mid h),\qquad r(h)=0\quad(6\nmid h),
+\end{equation}
+with $C=\prod_{p\ge5}\bigl(1-4/(p-2)^2\bigr)=0.3968803638$. Thus $\Sigma(H)$ is the Ces\`aro mean of an
+explicit arithmetic function. Its asymptotics do not depend on any hypothesis about primes; only the step
+to \eqref{eq:var} uses Hardy--Littlewood.
+
+On the lattice $h=6i$ put $g(i)=r(6i)/6$, $w_N(i)=\max(1-|i|/N,0)$ and
+$B(N)=\sum_{0<|i|<N}w_N(i)\bigl(g(i)-1\bigr)$. This is the sum studied in [M1, M2], and
+$\Sigma(6N)=3B(N)-5/2$. Our code reproduces $B(N)$ in [M2, Table~2] to within $5\cdot10^{-7}$, and the
+identity to $10^{-12}$.
+
+\section{Result}\label{sec:result}
+
+\begin{claim}
+As $H\to\infty$, with $\Hp=H/6$,
+\begin{equation}\label{eq:main}
+\Sigma(H)=-\frac{(\log \Hp)^2}{4\Sg}+b\log \Hp+c+o(1),
+\end{equation}
+\begin{equation}\label{eq:b}
+b=-\frac{2\gamma-1+\log 24\pi}{2\Sg}=-1.6954991,
+\end{equation}
+\begin{equation}\label{eq:c}
+c=\frac12-\frac{L_1^2+L_2}{4\Sg}-\log 3\prod_{p\ge5}\Bigl(1-\frac1{(p-2)^2}\Bigr)=-3.0425276,
+\end{equation}
+where $L_1=2\gamma-1+\log24\pi=4.4772150$ and
+\[
+L_2=-3\gamma^2-6\gamma_1+1+\frac{\pi^2}{12}-4\log^22-\frac32\log^23-6\sum_{p\ge5}\frac{\log^2p}{(p-1)^2}
+=-6.0928947,
+\]
+with $\gamma_1$ the first Stieltjes constant. Numerically,
+\[
+\frac{L_1^2+L_2}{4\Sg}=2.6418826,\qquad \sum_{p\ge5}\frac{\log^2p}{(p-1)^2}=0.6034146,\qquad
+\prod_{p\ge5}\Bigl(1-\frac1{(p-2)^2}\Bigr)=0.8198024,
+\]
+so the last term of \eqref{eq:c} equals $-0.9006450$.
+\end{claim}
+
+The word \emph{formal} matters: the gaps are listed at the end of Section~\ref{sec:outline}.
+
+\paragraph{Normalisation of [M2].} By the identity $\Sigma(6N)=3B(N)-5/2$, equivalent to \eqref{eq:main} is
+\[
+B(N)=-\frac{(\log N)^2}{12\Sg}+\beta\log N+\kappa+o(1),
+\]
+\[
+\beta=\frac b3=-\frac{2\gamma-1+\log24\pi}{6\Sg}=-0.5651664,\qquad \kappa=\frac{c+5/2}{3}=-0.1808425 .
+\]
+Here $B$ is the sum (1) of [M2], with the same lattice, the same weight $w_H(i)=\max(1-|i|/H,0)$ and the
+same normalised series $g(i)$; we checked this against the definitions in [M2, \S1.1] and against the
+values in [M2, Table~2]. Merdy proves that the two- and three-point parts $L_2+B_3$ contribute
+$(3-4\Sg)/(2\Sg^2)\log H=-0.6543206\log H$ [M2, (42)]. Subtracting, \eqref{eq:main} predicts for the
+four-point part $P+K_4$ of [M2, (7)]
+\[
+P(H)+K_4(H)=-\frac{(\log H)^2}{12\Sg}+\Bigl(\frac b3-\frac{3-4\Sg}{2\Sg^2}\Bigr)\log H+O(1),\qquad
+\frac b3-\frac{3-4\Sg}{2\Sg^2}=+0.0891542 .
+\]
+
+\paragraph{Variance.} Inserting \eqref{eq:main} into \eqref{eq:var} with $\rho=\Sg/L^2$ gives the
+asymptotic law \eqref{eq:varas} of Section~\ref{sec:data}. The coefficient of its second term,
+$2\gamma-1+\log24\pi=4.4772$, does not contain $\Sg$, just as the constant $1-\gamma-\log2\pi$ of
+Montgomery and Soundararajan does not [MS].
+
+\section{Derivation outline}\label{sec:outline}
+
+The details, with all local factors, are in Appendix~\ref{app}.
+
+\begin{enumerate}
+\item \emph{Divisor sums.} For $p\ge5$ let $u(p)=2/(p-4)$ and $v(p)=1/(p-4)$, extended multiplicatively to
+squarefree integers coprime to $6$. Then \eqref{eq:r} reads [M1, Lemma~2.1]
+\[
+g(i)=C\sum_{a\mid i}u(a)\sum_{b\mid 3i-1}v(b)\sum_{c\mid 3i+1}v(c).
+\]
+\item \emph{Poisson summation.} The conditions $a\mid i$, $b\mid 3i-1$, $c\mid 3i+1$ define one class
+$i\equiv\varrho\pmod{q}$, $q=abc$. Poisson summation for the triangular weight, whose Fourier transform is
+the Fej\'er kernel $\hat w(\xi)=(\sin\pi\xi/\pi\xi)^2$, turns $B(N)$ into a sum over frequencies $k$. The
+term $k=0$ cancels exactly against $\sum_{0<|i|<N}w_N(i)=N-1$.
+\item \emph{Averaging the phase (formal step).} Only $q\gtrsim N/|k|$ matters, so one of $a,b,c$ is
+long. The phase $e(k\varrho/q)$ depends on the long variable only through its class modulo the product of
+the other two. Replacing it by its mean gives Ramanujan sums: $c_{bc}(k)/\varphi(bc)$ when $a$ is long and,
+by reciprocity, $c_{3ac}(k)/\varphi(3ac)$ when $b$ is long (and symmetrically for $c$).
+\item \emph{Mellin transform.} The resulting sums are Mellin integrals of $\zeta(1\pm s)$, the transform
+$W$ of the Fej\'er kernel and an Euler product. For the long-$a$ term there is a triple pole at $s=0$; it
+gives $-(\log N)^2/(12\Sg)$, the term $\beta\log N$ and part of $\kappa$. In the long-$b$ and long-$c$ terms a
+factor $3^s-1$ removes one order of the pole, so they contribute only to the constant.
+\end{enumerate}
+
+\paragraph{Why the sums over primes cancel.} The Euler product attached to the long-$a$ term is the
+generating series of $u$ times a correction for the coprimality condition $(a,bc)=1$. In the logarithmic
+derivative at $s=0$ the sums over $p\ge5$ coming from the two factors cancel exactly, and only
+$2\log2+\log3=\log12$ from the primes $2$ and $3$ survives. Hence $L_1$ consists of $\gamma$ (from
+$\zeta(1-s)\zeta(1+s)^2$), $1-\gamma-\log2\pi$ (from $W$) and $\log12$, which gives
+$2\gamma-1+\log24\pi$. Sums over primes survive only in the second derivative, i.e.\ in $c$.
+
+\paragraph{Control.} The same steps for pairs $\{0,h\}$ (one divisor variable, no phase, a double pole)
+give
+$\sum_{h\le H}(1-h/H)(\mathfrak{S}(h)-1)=-\tfrac12\log H+\tfrac12(1-\gamma-\log2\pi)+\tfrac12
+=-\tfrac12\log H-0.20755$, which is the Montgomery--Soundararajan constant [MS, (16)--(17)], and agrees with
+a direct computation to $10^{-5}$.
+
+\paragraph{What is not rigorous.} (i) The replacement of the phase by its mean neglects non-principal
+characters and the regions where two or three of $a,b,c$ are long; this is where [M1] obtains only
+$O(\log H(\log\log 3H)^4)$. (ii) The term $i=0$ diverges and is given a meaning only by the Mellin
+regularisation. (iii) Sums over $k$ and over $(a,b,c)$ are interchanged and a contour is shifted without
+control of conditional convergence. A proof needs rigorous control of the moduli $q\asymp H$.
+
+\paragraph{Relation to [R, Remark~1].} Rios observes that the diagonal approximation, which keeps only
+$q\le H$, does not give the coefficient of $\log H$: for twin pairs the difference between $D(H)$ and that
+approximation ``grows like $\log H$'' ($1.35\to2.8$ between $10^4$ and $10^7$), so the transition range
+$H/(\log H)^A<q<H(\log H)^A$ contributes at order $\log H$. In our derivation this range is not discarded: only
+$q\gtrsim N/|k|$ contributes after Poisson summation, and step~3 (averaging the phase over the long
+variable) is the formal step through which it enters; the Mellin evaluation of step~4 then gives $L_1$. The agreement of $b$ with $\Sigma(H)$ up to $H=10^{11}$
+(Section~\ref{sec:numerics}) confirms this contribution numerically, but not the step itself.
+
+\section{Numerical check}\label{sec:numerics}
+
+We computed $\Sigma(H)$ exactly for $H\le10^7$ and with a segmented sieve on the grid $H=6K\le10^9$, with
+the constant $C$ evaluated via the prime zeta function. This matters: $\Sigma(H)$ depends on $\log C$ with a
+factor of about $H/2$. Table~\ref{tab:res} compares $\Sigma(H)$ with \eqref{eq:main}; nothing is fitted.
+
+\begin{table}[tbp]
+\centering
+\caption{Residual $\Sigma(H)-\bigl(-(\log\Hp)^2/(4\Sg)+b\log\Hp+c\bigr)$. Own values are exact; for $10^8$
+and $10^9$ they are taken at $H=99\,999\,996$ and $999\,999\,996$. The column [R] uses Table~1 of [R]
+($D=\Sg^2\Sigma$, at the multiples of $6$ nearest to $10^j$), which is rounded to $10^{-3}$ in $D$, i.e.\
+to $\pm2.9\cdot10^{-4}$ in $\Sigma$.}\label{tab:res}
+\begin{tabular}{rrrr}
+\toprule
+$H$ & $\Sigma(H)$, own & residual, own & residual, [R]\\
+\midrule
+$10^{4}$ & $-26.00844$ & $+0.0331$ & \\
+$10^{5}$ & $-37.44436$ & $-0.0261$ & \\
+$10^{6}$ & $-50.82892$ & $-0.0261$ & \\
+$10^{7}$ & $-66.19727$ & $-0.0020$ & \\
+$10^{8}$ & $-83.59680$ & $-0.0014$ & $-0.0011$\\
+$10^{9}$ & $-103.00305$ & $+0.0003$ & $+0.0001$\\
+$10^{10}$ & & & $+0.0007$\\
+$10^{11}$ & & & $+0.0003$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The residual oscillates with decaying amplitude (Figure~\ref{fig:res}). On the whole grid its maximum is
+$0.0053$ on $[10^7,10^8)$ and $0.0021$ on $[10^8,10^9]$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{img/sigma_terms.pdf}
+\caption{(a) The exact $\Sigma(H)$ on $H=6K\le10^9$ (dots), the leading term alone (dashed) and
+formula \eqref{eq:main} with $b$ and $c$ added (line); nothing is fitted. (b) Residual of \eqref{eq:main} for the exact
+$\Sigma(H)$ (line) and for the values of [R, Table~1] at $10^{10}$ and $10^{11}$ (squares).}\label{fig:res}
+\end{figure}
+
+\begin{itemize}
+\item \emph{Free fit.} With the leading coefficient fixed, a least-squares fit of $b$ and $c$ on
+$10^7\le H\le10^9$ gives $b=-1.6953\pm0.0002$ and $c=-3.046\pm0.004$ (bootstrap over grid points), against
+$-1.6954991$ and $-3.0425276$. Fits starting at smaller $H$ are biased by the oscillations.
+\item \emph{No $\log H\log\log H$ term.} A term $x\log H\log\log H$ is not seen: a free fit on $H\ge10^5$ gives $x=-0.012$, which is within the
+oscillations, and since the residual stays below $0.029$ on $[10^6,10^9]$ while $\log H\log\log H$ changes
+by $26.5$, $|x|\lesssim1.1\cdot10^{-3}$.
+\item Our values agree with [M2, Table~2] (see Section~\ref{sec:setting}) and with [R, Table~1] to within
+its rounding.
+\end{itemize}
+
+\section{Variance and data}\label{sec:data}
+
+With $\rho=\Sg/L^2$ and $\theta'=\log(H/6)/L$, \eqref{eq:var} and \eqref{eq:main} give, under the
+Hardy--Littlewood conjecture,
+\begin{equation}\label{eq:varas}
+\frac{\operatorname{Var}N}{\mathbb{E}N}=1-\frac{\theta'^2}{2}-(2\gamma-1+\log24\pi)\frac{\theta'}{L}
++\frac{\Sg(2c-1)}{L^2}+o(L^{-2}).
+\end{equation}
+The last term contains the diagonal $-\rho$; without it the numerator would be $2\Sg c$.
+
+\subsection{Comparison with the empirical formula of Rios}\label{sec:rios}
+
+Rios fixed the leading coefficient of $D(H)=\Sg^2\Sigma(H)$ at its conjectured value, fitted the rest on
+$10^4\le H\le10^{10}$, obtaining $D(H)=-\frac{\Sg}{4}\log^2H-1.776\log H-1.00$, and wrote the result for the
+windows $[n^2,(n+1)^2)$ as [R, \S4, (3)]
+\begin{equation}\label{eq:rios}
+V\approx1-\frac{\frac18\log^2(2n)+0.673\log(2n)+0.710}{\log^2n}.
+\end{equation}
+Here $V=\operatorname{Var}T/\mathbb{E}T$ for the ordinary (unweighted) number $T$ of twin pairs starting in
+the window, and his variance formula [R, (2)] contains the same diagonal term $-\Sg/L^2$ as \eqref{eq:var};
+his convention $f_B(h)=0$ for $h\in B-B$ changes nothing here, since $r(2)=0$, and the overlap term of
+[R, (2)] vanishes because $\{0,2,4\}$ is not admissible. So $V$ is exactly \eqref{eq:var} with $x=n^2$,
+$L=2\log n$ and $H=2n+1$, and \eqref{eq:main} gives
+\begin{equation}\label{eq:oursrios}
+V=1-\frac{\frac18\log^2(H/6)+\frac{L_1}{4}\log(H/6)+\frac{\Sg(1-2c)}{4}}{\log^2n}+o\bigl((\log n)^{-2}\bigr),
+\qquad \frac{\Sg(1-2c)}{4}=2.3386 .
+\end{equation}
+Taking $H=2n$ (the difference is $O(1/n)$) and expanding in $\log(2n)$ or in $\log n$ gives
+Table~\ref{tab:rios}.
+
+\begin{table}[tbp]
+\centering
+\caption{Formula \eqref{eq:oursrios}, which has no fitted parameter, against the fit \eqref{eq:rios} of
+Rios. The last two rows are the sum $D(H)$ itself, written in $\log H$ as in [R, \S4].}\label{tab:rios}
+\begin{tabular}{lcc}
+\toprule
+& this note & Rios [R]\\
+\midrule
+coefficient of $\log(2n)$ in the numerator of \eqref{eq:rios} & $0.671$ & $0.673$\\
+constant in the numerator of \eqref{eq:rios} & $0.734$ & $0.710$\\
+coefficient of $\log n$ (numerator rewritten in $\log n$) & $0.845$ & $0.846$\\
+constant (numerator rewritten in $\log n$) & $1.260$ & $1.237$\\
+$D(H)$: coefficient of $\log H$ & $-1.773$ & $-1.776$\\
+$D(H)$: constant & $-1.068$ & $-1.00$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The coefficients of the logarithm agree to within $0.002$ ($0.003$ for $D$). The constants differ more: by $0.068$ in $D$,
+which is the size of the rms residual $0.05$ that Rios reports for his fit; the fit starts at $H=10^4$,
+where the oscillating remainder of $\Sigma(H)$ is still large (Figure~\ref{fig:res}). In $V$ itself the difference is small: for
+$10^2\le n\le10^8$ the two formulas differ by at most $7.4\cdot10^{-4}$, and at $n=10^6$ both give
+$V=0.8073$ (difference $3.6\cdot10^{-6}$), as does \eqref{eq:var} with the exact $\Sigma(2n+1)$. Rios
+measured $V=0.806\pm0.007$ there, on $26$ stretches of $1000$ consecutive $n$ [R, \S4]. That measurement is
+at $x\approx10^{12}$, outside the range $x\le10^{10}$ of our own data; the analytic formula, derived without
+any data, reproduces both his fit and his measurement.
+
+\subsection{Twin pairs below \texorpdfstring{$10^{10}$}{10\textasciicircum 10}}
+
+\paragraph{Data.} We used all $27.4$ million twin pairs below $10^{10}$ and cut $[10^8,10^9]$ and
+$[10^9,10^{10}]$ into disjoint windows of length $H=10^2,3\cdot10^2,\dots,10^7$. The expected count in a
+window is $\kappa_0\Sg\int\mathrm{d}t/\log^2t$; the overall factor $\kappa_0$ is the only fitted
+quantity ($0.9997$ and $1.0001$). The ratio is $\sum(N-E)^2/\sum E$ times $n/(n-1)$, with errors from a
+block bootstrap (40 blocks of consecutive windows, 400 resamples). The predictions are averaged over the
+windows with weight $E$. Table~\ref{tab:var} lists half of the $11$ values of $H$ in each range.
+
+\begin{table}[tbp]
+\centering
+\caption{$\operatorname{Var}N/\mathbb{E}N$ for twin pairs and three predictions: the leading term
+$1-\theta^2/2$ ($\theta=\log H/L$), formula \eqref{eq:var} with the exact $\Sigma(H)$, and the
+asymptotics \eqref{eq:varas}.}\label{tab:var}
+\begin{tabular}{rr@{${}\pm{}$}lccc}
+\toprule
+$H$ & \multicolumn{2}{c}{data} & $1-\theta^2/2$ & \eqref{eq:var} & \eqref{eq:varas}\\
+\midrule
+\multicolumn{6}{l}{$x\in[10^8,10^9]$}\\
+$10^{2}$ & $0.9395$ & $0.0009$ & $0.9733$ & $0.9401$ & $0.9347$\\
+$10^{3}$ & $0.8865$ & $0.0016$ & $0.9398$ & $0.8867$ & $0.8857$\\
+$10^{4}$ & $0.8210$ & $0.0053$ & $0.8931$ & $0.8236$ & $0.8233$\\
+$10^{5}$ & $0.7429$ & $0.0139$ & $0.8329$ & $0.7474$ & $0.7475$\\
+$10^{6}$ & $0.6420$ & $0.0287$ & $0.7594$ & $0.6583$ & $0.6584$\\
+$10^{7}$ & $0.4470$ & $0.0594$ & $0.6725$ & $0.5560$ & $0.5560$\\
+\midrule
+\multicolumn{6}{l}{$x\in[10^9,10^{10}]$}\\
+$10^{2}$ & $0.9513$ & $0.0005$ & $0.9785$ & $0.9519$ & $0.9475$\\
+$10^{3}$ & $0.9092$ & $0.0009$ & $0.9517$ & $0.9090$ & $0.9082$\\
+$10^{4}$ & $0.8600$ & $0.0017$ & $0.9141$ & $0.8583$ & $0.8581$\\
+$10^{5}$ & $0.8020$ & $0.0041$ & $0.8658$ & $0.7971$ & $0.7973$\\
+$10^{6}$ & $0.7298$ & $0.0131$ & $0.8068$ & $0.7256$ & $0.7257$\\
+$10^{7}$ & $0.7023$ & $0.0354$ & $0.7370$ & $0.6434$ & $0.6434$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{img/var_over_E.pdf}
+\caption{$\operatorname{Var}N/\mathbb{E}N$ for twin pairs in windows of length $H$ and the predictions of
+Table~\ref{tab:var}; the curves for \eqref{eq:var} and \eqref{eq:varas} nearly coincide.}\label{fig:var}
+\end{figure}
+
+\begin{itemize}
+\item Over the $11$ values of $H$, formula \eqref{eq:var} gives $\chi^2=7.5$ on $[10^8,10^9]$ and
+$11.8$ on $[10^9,10^{10}]$, with $\max|z|=1.8$. The points are correlated, so these values are only
+indicative.
+\item The leading term alone gives $\chi^2$ of order $10^4$: at these $x$ the second term of
+\eqref{eq:varas} is as large as the first.
+\item Without the diagonal term $-\rho$ the prediction at $H=10^2$ on $[10^9,10^{10}]$ lies $7.2\sigma$
+above the data; with it the difference is $1.3\sigma$.
+\item For $H\ge10^3$ the asymptotics \eqref{eq:varas} and the exact-$\Sigma$ prediction are practically
+indistinguishable; at $H=10^2$ the residual of \eqref{eq:main} is still large.
+\end{itemize}
+
+These are checks of the singular-series prediction at $x\le10^{10}$, not of the limit law itself.
+
+\section{Other patterns and open problems}\label{sec:open}
+
+\begin{itemize}
+\item \emph{$\{0,4\}$.} Numerically the analogous sum for cousin primes differs from $\Sigma(H)$ by a
+quantity tending to $0$ ($0.004$ at $H=10^7$), so the second-order term is the same as for twins. This
+agrees with a sketch by the same method.
+\item \emph{$\{0,6\}$.} Here $\mathfrak S_B=2\Sg$. The leading term is confirmed numerically up to
+$H=10^7$; with it fixed, a fit gives the coefficient $-1.430\pm0.006$ of $\log H$. We have no derivation
+for it.
+\item \emph{Proof.} The open problem is a rigorous treatment of the moduli $q\asymp H$ (step~3 of
+Section~\ref{sec:outline}), which would turn \eqref{eq:main} into a theorem and, via [M2], determine the
+$\log H$ coefficient of the four-point part.
+\item \emph{General rule.} What is the second-order term for $\{0,k\}$ in general, and for longer
+patterns such as $\{0,2,6\}$, where up to $10^7$ the lower-order terms are too large even to test the
+leading term (compare [R, \S4])?
+\end{itemize}
+
+\appendix
+\section{The derivation in more detail}\label{app}
+
+\paragraph{A.1 Lattice form.} For $p\ge5$ the local factor of $r(h)$ is
+$\bigl(1-4/(p-2)^2\bigr)\bigl(1+v(p)(2[p\mid h]+[p\mid h-2]+[p\mid h+2])\bigr)$, which gives
+\eqref{eq:r} and, for $h=6i$,
+\[
+g(i)=\frac{r(6i)}6=C\sum_{a\mid i}u(a)\sum_{b\mid3i-1}v(b)\sum_{c\mid3i+1}v(c).
+\]
+The variables $a,b,c$ are automatically pairwise coprime, and $C\sum u(a)v(b)v(c)/(abc)=1$.
+
+\paragraph{A.2 Poisson.} The class $\varrho\bmod q$, $q=abc$, is given by $\varrho\equiv0\ (a)$,
+$\varrho\equiv\bar3\ (b)$, $\varrho\equiv-\bar3\ (c)$. For the triangular weight
+\[
+\sum_{i\equiv\varrho\,(q)}w_N(i)=\sum_{k\in\mathbb{Z}}\frac Nq\,\hat w\Bigl(\frac{kN}q\Bigr)e\Bigl(\frac{k\varrho}q\Bigr),
+\qquad \hat w(\xi)=\Bigl(\frac{\sin\pi\xi}{\pi\xi}\Bigr)^2 .
+\]
+The term $k=0$ sums to $N$ and cancels with $\sum_{0<|i|<N}w_N(i)=N-1$; the point $i=0$ lies in the class
+only when $b=c=1$. Hence, with $f_k(q)=(N/q)\hat w(kN/q)$,
+\[
+B(N)-1=C\sum_{a,b,c}u(a)v(b)v(c)\Bigl[\sum_{k\ne0}f_k(q)\,e\Bigl(\frac{k\varrho}q\Bigr)-\mathbf 1_{b=c=1}\Bigr].
+\]
+By the Chinese remainder theorem $\varrho/q\equiv\bar3\,\overline{ac}/b-\bar3\,\overline{ab}/c\pmod 1$.
+
+\paragraph{A.3 Phase averaging.} (a) If $a$ is long, $e(k\varrho/q)=e(k\bar a\lambda/(bc))$ with a unit
+$\lambda$ modulo $bc$; the mean over $a$ in classes coprime to $bc$ is $c_{bc}(k)/\varphi(bc)$.
+(b) If $b$ is long, reciprocity $\bar m/b\equiv-\bar b/m+1/(mb)\pmod1$ with $m=3ac$ gives the phase
+$e(-k\bar b\mu/(3ac))$ up to a negligible factor $e(k/(3q))$, and the mean $c_{3ac}(k)/\varphi(3ac)$.
+(c) is symmetric to (b). Formally, $B(N)-1\approx C(T_a+2T_b)$ with
+\[
+T_a=\sum_{b,c}v(b)v(c)\!\!\sum_{(a,bc)=1}\!\!u(a)\,\Phi_{bc}\Bigl(\frac N{abc}\Bigr),\quad
+T_b=\sum_{a,c}u(a)v(c)\!\!\sum_{(b,6ac)=1}\!\!v(b)\,\Psi_{3ac}\Bigl(\frac N{abc}\Bigr),
+\]
+$\Psi_m(\tau)=\sum_{k\ne0}\frac{c_m(k)}{\varphi(m)}\tau\hat w(k\tau)$ and
+$\Phi_m(\tau)=\Psi_m(\tau)-\mathbf 1_{m=1}$.
+
+\paragraph{A.4 Mellin.} For even $\psi$ the Mellin transform of $\tau\mapsto\sum_{k\ne0}\psi(k)\tau\hat w(k\tau)$
+is $2L_\psi(1+w)W(w)$, where
+\[
+W(w)=\int_0^\infty x^w\hat w(x)\,\mathrm dx=-\frac{\pi^{-1-w}\,\Gamma(w-1)\sin(\pi w/2)}{2^w},
+\]
+so that $W(0)=\frac12$, $(\log W)'(0)=1-\gamma-\log2\pi$ and $(\log W)''(0)=1+\pi^2/12$.
+For $\psi=c_m(k)/\varphi(m)$, $L_\psi(z)=\zeta(z)\sum_{d\mid m}\mu(m/d)d^{1-z}/\varphi(m)$. Subtracting
+$\mathbf 1_{m=1}$ moves the line of integration across the pole, and everything becomes an integral over
+$0<\operatorname{Re}s<1$ of $2\zeta(1-s)W(-s)N^s\mathcal A(s)$.
+
+\emph{Long $a$.} $\mathcal A(s)=E(s)\zeta(1+s)^2$ with $E=E_uG_a$, where $E_u$ is as in [M1, Lemma~2.3]
+and $G_a(s)=\prod_{p\ge5}\bigl[1+2v(p)(1-p^{-s})/((p-1)(1+u(p)p^{-s}))\bigr]$. The local factor of $E$ is
+\[
+\frac{(p-2)(p-3+2p^{-s})(1-p^{-1-s})^2}{(p-4)(p-1)}\quad(p\ge5),\qquad (1-p^{-1-s})^2\quad(p=2,3).
+\]
+Hence $C\,E(0)=1/(6\Sg)$, $(\log E)'(0)=2\log2+\log3$ (the sums over $p\ge5$ cancel) and
+$(\log E)''(0)=-4\log^22-\frac32\log^23-6\sum_{p\ge5}\log^2p/(p-1)^2$. Shifting the contour to the left
+through the triple pole at $s=0$,
+\[
+C\,T_a=-\frac1{6\Sg}\Bigl[\frac{(\log N)^2}2+L_1\log N+\frac{L_2+L_1^2}2\Bigr],
+\]
+where $L_j=(\log K)^{(j)}(0)$ for $K(s)=-\bigl(-s\zeta(1-s)\bigr)\bigl(s\zeta(1+s)\bigr)^2\,2W(-s)\,E(s)$,
+that is $L_1=-\gamma+2\gamma-(1-\gamma-\log2\pi)+2\log2+\log3=2\gamma-1+\log24\pi$ and $L_2$ as in
+Section~\ref{sec:result}.
+
+\emph{Long $b$ or $c$.} $\mathcal A(s)=\frac{3^s-1}2\,\zeta(1+s)E_v(s)G_b(s)$ with $G_b(0)=1$; the factor
+$3^s-1$ removes one order of the pole and $T_b=-\frac{\log3}2E_v(0)$, where
+$C\,E_v(0)=\frac13\prod_{p\ge5}\bigl(1-1/(p-2)^2\bigr)=0.2732675$.
+
+\paragraph{A.5 Constants.} Collecting,
+\[
+B(N)=1-\frac{(\log N)^2}{12\Sg}-\frac{L_1}{6\Sg}\log N-\frac{L_2+L_1^2}{12\Sg}
+-\frac{\log3}3\prod_{p\ge5}\Bigl(1-\frac1{(p-2)^2}\Bigr)+o(1),
+\]
+so $\beta=-L_1/(6\Sg)$ and $\kappa=1-(L_2+L_1^2)/(12\Sg)-\frac{\log3}{3}\prod_{p\ge5}(1-1/(p-2)^2)$.
+With $\Sigma(H)=3B(H/6)-5/2$ this gives $b=3\beta$ and $c=3\kappa-5/2$, i.e.\ \eqref{eq:b} and
+\eqref{eq:c}.
+
+\paragraph{A.6 Pairs.} For $\{0,h\}$ one has $\mathfrak S(2i)/2=C_2\sum_{a\mid i,\,a\text{ odd}}w(a)$ with
+$w(p)=1/(p-2)$; the series is $\zeta(1+s)E_w(s)$ with $C_2E_w(0)=\frac12$ and $(\log E_w)'(0)=\log2$. The
+double pole gives $1-\frac12\log(2N)+\frac12(1-\gamma-\log2\pi)$ for the two-sided lattice sum, and the
+passage to the one-sided weight gives the constant of Section~\ref{sec:outline}.
+
+\section*{References}
+\begin{description}\small
+\item[{[M1]}] K.~L.~Merdy, \emph{A weighted singular-series asymptotic for translated twin prime pairs},
+preprint, Zenodo, \href{https://doi.org/10.5281/zenodo.24573213}{doi:10.5281/zenodo.24573213} (v1,
+27 Nov 2026); v2: \href{https://doi.org/10.5281/zenodo.24573765}{doi:10.5281/zenodo.24573765}.
+\item[{[M2]}] K.~L.~Merdy, \emph{The cumulant structure of the weighted singular series for translated twin
+prime pairs}, preprint, Zenodo, \href{https://doi.org/10.5281/zenodo.24663574}{doi:10.5281/zenodo.24663574}
+(30 Nov 2026).
+\item[{[MS]}] H.~L.~Montgomery, K.~Soundararajan, \emph{Primes in short intervals}, Comm.\ Math.\ Phys.\
+252 (2004) 589--617, arXiv:math/0409258.
+\item[{[R]}] Z.~Rios, \emph{Variance of prime $k$-tuples in short intervals: a singular-series identity,
+the rule $1-\delta^k/k!$, and three applications}, preprint, Zenodo,
+\href{https://doi.org/10.5281/zenodo.24445291}{doi:10.5281/zenodo.24445291} (22 Nov 2026).
+\end{description}
+\noindent\small See also V.~Kuperberg, arXiv:2109.03767 and arXiv:2301.06095, and V.~Kuperberg,
+B.~Rodgers, E.~Roditty-Gershon, arXiv:2001.09513, for related sums of singular series.
+
+\section*{Use of AI}
+\small The derivation (Sections~\ref{sec:result}--\ref{sec:outline}, Appendix~\ref{app}) and all code were
+obtained with an AI assistant (Claude, Anthropic), on tasks set by the author. The derivation was checked by
+a separate AI reviewer, which recomputed each step with its own code and found no arithmetic, sign or residue
+errors. Every number in the text was recomputed by the attached script \texttt{check\_numbers.py}, which also
+checks that each quotation from [M1, M2, R] occurs verbatim in the source. No specialist has checked the
+derivation.
+
+\end{document}

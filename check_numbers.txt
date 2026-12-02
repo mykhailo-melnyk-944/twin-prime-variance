@@ -1,0 +1,212 @@
+== 1. Constants of the formal derivation (proofs/D2_vyvod.md)
+S2 = 2 C2                                                  1.3203236
+A = prod_{p>=5}(1-4/(p-2)^2)                               0.3968803638
+(log W)'(0) = 1-gamma-log 2pi                              -1.4150927
+check (log W)'(0) - (1-g-log2pi) [should be 0]             0.0e+00
+(log W)''(0) - (1+pi^2/12) [should be 0]                   3.9e-31
+L1 = 2gamma-1+log 24pi                                     4.4772150
+check L1 - (2g-1+log 24pi) [0]                             0.0e+00
+L2                                                         -6.0928947
+sum_{p>=5} log^2 p/(p-1)^2                                 0.6034146
+prod_{p>=5}(1-1/(p-2)^2)                                   0.8198024
+gamma_1 (Stieltjes)                                        -0.0728158
+
+== 2. b, c and Merdy's normalisation
+b = -(2g-1+log 24pi)/(2 S2)                                -1.6954991
+c (explicit formula)                                       -3.0425276
+c via kappa (D2 §6) - explicit [0]                         0.0e+00
+(L1^2+L2)/(4 S2)                                           2.6418826
+log 3 * prod                                               0.9006450
+beta = b/3 = -(2g-1+log24pi)/(6 S2)                        -0.5651664
+kappa = (c+5/2)/3                                          -0.1808425
+Merdy L2: -3/(2 S2^2)                                      -0.8604596
+Merdy B3: (3-2S2)/S2^2                                     0.2061390
+Merdy L2+B3: (3-4S2)/(2S2^2)                               -0.6543206
+four-point part P+K4: b/3 - (3-4S2)/(2S2^2)                0.0891542
+  ... same in units of b (times 3)                         0.2675
+leading coefficient in Merdy units -1/(12 S2)              -0.0631158
+pairs: (1-g-log 2pi)/2 + 1/2 (MS constant)                 -0.20755
+B(16666) ours vs Merdy Table 2 -11.6481: diff              -1.3e-07
+B(166666) ours vs Merdy Table 2 -16.109631: diff           -5.9e-08
+B(1666666) ours vs Merdy Table 2 -21.232422: diff          -4.6e-07
+Sigma(6N) - (3B(N)-5/2), N=16666                           -1.8e-13
+Sigma(6N) - (3B(N)-5/2), N=166666                          3.9e-13
+
+== 3. Residual Sigma(H) - formula, nothing fitted
+own   H=      10000  Sigma=-26.00844  residual             +0.0331
+own   H=     100000  Sigma=-37.44436  residual             -0.0261
+own   H=    1000000  Sigma=-50.82892  residual             -0.0261
+own   H=   10000000  Sigma=-66.19727  residual             -0.0020
+own   H=   99999996  Sigma=-83.59680  residual             -0.0014
+own   H=  999999996  Sigma=-103.00305  residual            +0.0003
+Rios  H=1e8         Sigma=-83.5965  residual               -0.0011
+Rios  H=1e9         Sigma=-103.0033  residual              +0.0001
+Rios  H=1e10        Sigma=-124.4184  residual              +0.0007
+Rios  H=1e11        Sigma=-147.8424  residual              +0.0003
+Rios precision: 5e-4 in D -> in Sigma                      2.9e-04
+free fit 1e7-1e9: b                                        -1.6953
+  +- (bootstrap)                                           0.0002
+free fit 1e7-1e9: c                                        -3.046
+  +- (bootstrap)                                           0.004
+free fit x*L logL + y*L + z on H>=1e5: x                   -0.012
+max |residual| on 1e6..1e9 (dense grid)                    0.029
+change of L log L on 1e6..1e9                              26.5
+=> |x| <~ max|res|/change                                  1.1e-03
+max |residual| dense grid on [1e+07,1e+08)                 0.0053
+max |residual| dense grid on [1e+08,1e+09)                 0.0021
+
+== 3b. Quotations used in the note: present verbatim in data/lit/ (whitespace normalised)
+  skipped: the cited papers are not included in this repository (copyright); put rios.txt, mc.txt, merdy_v1.tex, merdy_v2.tex, ms_a.txt into data/lit/ to run this check
+  [M2] B(H) (eq. (1)) is the sum to which L2+B3 = (3-4S2)/(2S2^2) log H refers (eq. (7), (42)): same lattice 6i, weight max(1-|i|/H,0); numerically identical to ours (section 2).
+
+== 3c. Comparison with the empirical formula (3) of Rios (windows [n^2,(n+1)^2))
+numerator constant S2(1-2c)/4                              2.3386
+ours,  ln(2n) form: coefficient of ln(2n)                  0.671
+Rios (3), ln(2n) form: coefficient of ln(2n)               0.673
+ours,  ln(2n) form: constant                               0.734
+Rios (3), ln(2n) form: constant                            0.710
+ours,  ln n form: coefficient of ln n = (L1 - ln 3)/4      0.845
+Rios (3), ln n form: 0.673 + ln2/4                         0.846
+ours,  ln n form: constant                                 1.260
+Rios (3), ln n form: 0.710 + 0.673 ln2 + ln^2 2/8          1.237
+ours: D = S2^2 Sigma, coefficient of ln H                  -1.773
+ours: D, constant                                          -1.068
+Rios D constant (-1.00) - ours                             0.068
+n=1e6: Sigma(2n+1) exact                                   -55.2110
+n=1e6: V, (2.1) with exact Sigma(2n+1)                     0.8073
+n=1e6: V, our asymptotics (H = 2n+1)                       0.8073
+n=1e6: V, Rios (3)                                         0.8073
+n=1e6: ours (asympt.) - Rios (3)                           -3.6e-06
+max |ours - Rios (3)| for 1e2 <= n <= 1e8                  7.4e-04
+Rios measured at n~1e6 (x~1e12)                            0.806
+
+== 4. Var/E on twin pairs up to 1e10 (data/d4_results.json)
+range                  H     data     err  1-th^2/2      (1)   asympt
+[1e+08,1e+09]        100   0.9395  0.0009     0.973   0.9401   0.9347
+[1e+08,1e+09]        300   0.9148  0.0013     0.959   0.9152   0.9130
+[1e+08,1e+09]       1000   0.8865  0.0016     0.940   0.8867   0.8857
+[1e+08,1e+09]       3000   0.8593  0.0025     0.919   0.8582   0.8576
+[1e+08,1e+09]      10000   0.8210  0.0053     0.893   0.8236   0.8233
+[1e+08,1e+09]      30000   0.7800  0.0061     0.866   0.7892   0.7888
+[1e+08,1e+09]     100000   0.7429  0.0139     0.833   0.7474   0.7475
+[1e+08,1e+09]     300000   0.6899  0.0231     0.799   0.7068   0.7067
+[1e+08,1e+09]    1000000   0.6420  0.0287     0.759   0.6583   0.6584
+[1e+08,1e+09]    3000000   0.6046  0.0487     0.720   0.6113   0.6112
+[1e+08,1e+09]   10000000   0.4470  0.0594     0.672   0.5560   0.5560
+[1e+09,1e+10]        100   0.9513  0.0005     0.979   0.9519   0.9475
+[1e+09,1e+10]        300   0.9311  0.0007     0.967   0.9319   0.9301
+[1e+09,1e+10]       1000   0.9092  0.0009     0.952   0.9090   0.9082
+[1e+09,1e+10]       3000   0.8873  0.0010     0.935   0.8861   0.8856
+[1e+09,1e+10]      10000   0.8600  0.0017     0.914   0.8583   0.8581
+[1e+09,1e+10]      30000   0.8327  0.0023     0.892   0.8307   0.8304
+[1e+09,1e+10]     100000   0.8020  0.0041     0.866   0.7971   0.7973
+[1e+09,1e+10]     300000   0.7596  0.0057     0.839   0.7645   0.7645
+[1e+09,1e+10]    1000000   0.7298  0.0131     0.807   0.7256   0.7257
+[1e+09,1e+10]    3000000   0.6998  0.0211     0.775   0.6878   0.6878
+[1e+09,1e+10]   10000000   0.7023  0.0354     0.737   0.6434   0.6434
+chi2  lo=1e+08  D2_rho    n=11  chi2=      37.2
+chi2  lo=1e+08  full      n=11  chi2=      42.6
+chi2  lo=1e+08  full_rho  n=11  chi2=       7.5
+chi2  lo=1e+08  lead      n=11  chi2=    4689.1
+chi2  lo=1e+09  D2_rho    n=11  chi2=      82.5
+chi2  lo=1e+09  full      n=11  chi2=      93.2
+chi2  lo=1e+09  full_rho  n=11  chi2=      11.8
+chi2  lo=1e+09  lead      n=11  chi2=   13474.1
+chi2 of (1) on [1e8,1e9]                                   7.5
+chi2 of (1) on [1e9,1e10]                                  11.8
+max |z| of (1)                                             1.8
+density factor on [1e8,1e9]                                0.9997
+density factor on [1e9,1e10]                               1.0001
+H=100 [1e9,1e10]: z without -rho                           -7.2
+H=100 [1e9,1e10]: z with -rho                              -1.3
+2gamma - 1 + log 24pi                                      4.4772
+
+== 4b. Agreement with the computation log of iterations 4 and 5 (as printed there)
+  OK  iter_005 lo=1e+08 H=100: (0.9395, 0.9401, 0.9347)
+  OK  iter_005 lo=1e+08 H=1000: (0.8865, 0.8867, 0.8857)
+  OK  iter_005 lo=1e+08 H=10000: (0.821, 0.8236, 0.8233)
+  OK  iter_005 lo=1e+09 H=100: (0.9513, 0.9519, 0.9475)
+  OK  iter_005 lo=1e+09 H=1000: (0.9092, 0.909, 0.9082)
+  OK  iter_005 lo=1e+09 H=10000: (0.86, 0.8583, 0.8581)
+  OK  iter_004 residual H=5946: printed +0.110, recomputed +0.1104
+  OK  iter_004 residual H=61698: printed +0.055, recomputed +0.0553
+  OK  iter_004 residual H=589020: printed -0.034, recomputed -0.0341
+  OK  iter_004 residual H=6113184: printed +0.002, recomputed +0.0023
+  OK  iter_004 residual H=63446400: printed +0.002, recomputed +0.0023
+  iter_005 printed z at H=100 as -6.4 sigma / -1.2 sigma with the error rounded to 0.0005; with the unrounded bootstrap error: see section 4 (the note uses the unrounded values).
+
+== 5. Numbers required in twin_variance_note.tex
+  table rows in tex: 20, expected 20
+  OK  residual H=1e4               -26.00844 +0.0331
+  OK  residual H=1e5               -37.44436 -0.0261
+  OK  residual H=1e6               -50.82892 -0.0261
+  OK  residual H=1e7               -66.19727 -0.0020
+  OK  residual H=1e8               -83.59680 -0.0014 -0.0011
+  OK  residual H=1e9               -103.00305 +0.0003 +0.0001
+  OK  residual H=1e10              +0.0007
+  OK  residual H=1e11              +0.0003
+  OK  Var/E lo=1e+08 H=100         0.9395 0.0009 0.9733 0.9401 0.9347
+  OK  Var/E lo=1e+08 H=1000        0.8865 0.0016 0.9398 0.8867 0.8857
+  OK  Var/E lo=1e+08 H=10000       0.8210 0.0053 0.8931 0.8236 0.8233
+  OK  Var/E lo=1e+08 H=100000      0.7429 0.0139 0.8329 0.7474 0.7475
+  OK  Var/E lo=1e+08 H=1000000     0.6420 0.0287 0.7594 0.6583 0.6584
+  OK  Var/E lo=1e+08 H=10000000    0.4470 0.0594 0.6725 0.5560 0.5560
+  OK  Var/E lo=1e+09 H=100         0.9513 0.0005 0.9785 0.9519 0.9475
+  OK  Var/E lo=1e+09 H=1000        0.9092 0.0009 0.9517 0.9090 0.9082
+  OK  Var/E lo=1e+09 H=10000       0.8600 0.0017 0.9141 0.8583 0.8581
+  OK  Var/E lo=1e+09 H=100000      0.8020 0.0041 0.8658 0.7971 0.7973
+  OK  Var/E lo=1e+09 H=1000000     0.7298 0.0131 0.8068 0.7256 0.7257
+  OK  Var/E lo=1e+09 H=10000000    0.7023 0.0354 0.7370 0.6434 0.6434
+  OK  b                      -1.6954991
+  OK  c                      -3.0425276
+  OK  beta                   -0.5651664
+  OK  kappa                  -0.1808425
+  OK  L2B3                   -0.6543206
+  OK  fourpt                 0.0891542
+  OK  L1                     4.4772150
+  OK  L2                     -6.0928947
+  OK  P2                     0.6034146
+  OK  Pv                     0.8198024
+  OK  MSconst                -0.20755
+  OK  fit_b                  -1.6953
+  OK  fit_c                  -3.046
+  OK  chi1                   7.5
+  OK  chi2                   11.8
+  OK  S2                     1.3203236
+  OK  C                      0.3968803638
+  OK  (L1^2+L2)/4S2          2.6418826
+  OK  log3*prod              0.9006450
+  OK  C*Ev(0)                0.2732675
+  OK  L1 short               4.4772
+  OK  fit_b err              0.0002
+  OK  fit_c err              0.004
+  OK  x loglog               -0.012
+  OK  max res 1e6-1e9        0.029
+  OK  dLlogL                 26.5
+  OK  |x| bound              1.1\cdot10^{-3}
+  OK  dense 1e7-1e8          0.0053
+  OK  dense 1e8-1e9          0.0021
+  OK  maxz                   1.8
+  OK  z no rho               7.2\sigma
+  OK  z rho                  1.3\sigma
+  OK  dens1                  0.9997
+  OK  dens2                  1.0001
+  OK  Rios rounding          2.9\cdot10^{-4}
+  OK  Merdy T2 diff < 5e-7   5\cdot10^{-7}
+  OK  num const              2.3386
+  OK  ours ln2n coef         & $0.671$ & $0.673$
+  OK  ours ln2n const        & $0.734$ & $0.710$
+  OK  ours lnn coef          & $0.845$ & $0.846$
+  OK  ours lnn const         & $1.260$ & $1.237$
+  OK  D coef                 & $-1.773$ & $-1.776$
+  OK  D const                & $-1.068$ & $-1.00$
+  OK  D const diff           by $0.068$ in $D$
+  OK  V(1e6)                 $V=0.8073$
+  OK  V(1e6): exact = asympt = Rios (3) 0.8073
+  OK  V diff 1e6             3.6\cdot10^{-6}
+  OK  max V diff             7.4\cdot10^{-4}
+  OK  Rios measured          $V=0.806\pm0.007$
+ALL NUMBERS AND TABLE ROWS FOUND IN TEX
+
+== 6. Numbers required in twin_variance_note_ru.tex (decimal comma read as point)
+  Russian version not included here
