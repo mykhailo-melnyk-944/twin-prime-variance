@@ -27,13 +27,11 @@
 \newcommand{\e}{\mathrm{e}}
 
 \title{The second-order term in the variance of twin-prime counts\\ in short windows: a formal derivation and numerical checks}
-\author{Mykhailo Melnyk
-  % TODO: author to confirm affiliation
-  % \\[2pt]\small Tomas Bata University in Zl\'{\i}n, Faculty of Applied Informatics,\\
-  % \small Nad Str\'an\v{e}mi 4511, 760 05 Zl\'{\i}n, Czech Republic
-}
+\author{Mykhailo Melnyk\\[2pt]
+  \small Tomas Bata University in Zl\'{\i}n, Faculty of Applied Informatics,\\
+  \small Nad Str\'an\v{e}mi 4511, 760 05 Zl\'{\i}n, Czech Republic}
 \date{Version 1, December 2026\\[2pt]
-  \small Compiled \today. Licensed under
+  \small Licensed under
   \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
 
 \begin{document}
@@ -47,6 +45,8 @@ variance of the number of twin-prime pairs in a window of length $H$. Its leadin
 $-(\log \Hp)^2/(4\Sg)$, $\Hp=H/6$, is known. We give a formal derivation of the next two terms,
 $\Sigma(H)=-(\log \Hp)^2/(4\Sg)+b\log \Hp+c+o(1)$ with
 $b=-(2\gamma-1+\log 24\pi)/(2\Sg)=-1.6954991$ and an explicit $c=-3.0425276$. The derivation is not a proof.
+Through the cumulant decomposition of Merdy [M2] it predicts $+0.0891542$ for the coefficient of $\log H$
+in the four-point part $P+K_4$.
 Without any fitted parameter the formula agrees with exact values of $\Sigma(H)$ for
 $10^8\le H\le10^9$ to within $0.0021$, and with published values for $H=10^8,\dots,10^{11}$ to within
 $0.0011$. The resulting variance law reproduces the empirical formula of Rios for windows
@@ -57,10 +57,9 @@ $[n^2,(n+1)^2)$, and we compare it with all twin pairs below $10^{10}$.
 
 Let $N(x,H)$ be the number of twin-prime pairs $(n,n+2)$ with $x<n\le x+H$. How large is the variance of
 $N(x,H)$ compared with its mean? The question was asked by Y.~Jiang on MathOverflow (question 515950,
-\url{https://mathoverflow.net/questions/515950}, October 2026). We have not been able to open the thread
-and know it only from [M1, v2, \S1]: there J.~Jackson derived the leading term heuristically, compared it
-with twin-prime counts up to $10^{13}$, and noted that a secondary term would require a
-Montgomery--Soundararajan-type evaluation of the transition range of moduli $q\asymp H$, which he had not
+\url{https://mathoverflow.net/questions/515950}, October 2026). According to [M1, v2, \S1], J.~Jackson derived the leading term heuristically in an answer to this
+question, compared it with twin-prime counts up to $10^{13}$, and noted that a secondary term would require
+a Montgomery--Soundararajan-type evaluation of the transition range of moduli $q\asymp H$, which he had not
 carried out.
 
 Under a uniform Hardy--Littlewood conjecture the ratio $\operatorname{Var}N/\mathbb{E}N$ reduces to the
@@ -77,16 +76,18 @@ the $\log H$ coefficient of the remaining four-point part ``is not determined'' 
 \begin{enumerate}
 \item A closed form for the second-order coefficient, $b=-(2\gamma-1+\log24\pi)/(2\Sg)$, and an explicit
 constant $c$, obtained by a \emph{formal derivation}, not a proof
-(Sections~\ref{sec:result}--\ref{sec:outline}, Appendix~\ref{app}).
+(Sections~\ref{sec:result}--\ref{sec:outline}, Appendix~\ref{app}). To our knowledge, a closed form for $b$
+has not appeared explicitly in the literature.
 \item A prediction, through [M2], of the $\log H$ coefficient of the four-point part $P+K_4$:
 $+0.0891542$ in the normalisation of [M2] (Section~\ref{sec:result}).
 \item The analytic formula reproduces the empirical formula (3) of Rios: the coefficients agree to within
 the accuracy of his fit (Section~\ref{sec:rios}).
 \end{enumerate}
 
-\paragraph{What is not new.} The leading term is due to Jackson (on MathOverflow, as reported in [M1]),
-Rios [R] and Merdy [M1]. The diagonal term $-\rho$ in the variance is in [R, (2)]. A comparison with
-twin-prime counts as such is not new either: Rios already compared his formula with counts near $n=10^6$.
+\paragraph{What is not new.} The leading term is due to Jackson (on MathOverflow, see [M1, v2, \S1]),
+Rios [R] and Merdy [M1]. The diagonal term $-\rho$ in the variance is in [R, (2)]. A comparison with twin-prime counts as such is not new either: according to [M1, v2, \S1], Jackson
+compared the leading term with twin-prime counts up to $10^{13}$, and Rios compared his formula with counts
+near $n=10^6$.
 Our contribution there is a systematic check of the variance law over $H=10^2,\dots,10^7$ on $x\le10^{10}$,
 in two ranges of $x$ (Section~\ref{sec:data}), and of the asymptotic formula against exact values of
 $\Sigma(H)$ with nothing fitted (Section~\ref{sec:numerics}).
@@ -228,13 +229,13 @@ factor of about $H/2$. Table~\ref{tab:res} compares $\Sigma(H)$ with \eqref{eq:m
 
 \begin{table}[tbp]
 \centering
-\caption{Residual $\Sigma(H)-\bigl(-(\log\Hp)^2/(4\Sg)+b\log\Hp+c\bigr)$. Own values are exact; for $10^8$
+\caption{Residual $\Sigma(H)-\bigl(-(\log\Hp)^2/(4\Sg)+b\log\Hp+c\bigr)$. Our values are exact; for $10^8$
 and $10^9$ they are taken at $H=99\,999\,996$ and $999\,999\,996$. The column [R] uses Table~1 of [R]
 ($D=\Sg^2\Sigma$, at the multiples of $6$ nearest to $10^j$), which is rounded to $10^{-3}$ in $D$, i.e.\
 to $\pm2.9\cdot10^{-4}$ in $\Sigma$.}\label{tab:res}
 \begin{tabular}{rrrr}
 \toprule
-$H$ & $\Sigma(H)$, own & residual, own & residual, [R]\\
+$H$ & $\Sigma(H)$ & residual (this note) & residual, [R]\\
 \midrule
 $10^{4}$ & $-26.00844$ & $+0.0331$ & \\
 $10^{5}$ & $-37.44436$ & $-0.0261$ & \\
@@ -263,9 +264,11 @@ $\Sigma(H)$ (line) and for the values of [R, Table~1] at $10^{10}$ and $10^{11}$
 \item \emph{Free fit.} With the leading coefficient fixed, a least-squares fit of $b$ and $c$ on
 $10^7\le H\le10^9$ gives $b=-1.6953\pm0.0002$ and $c=-3.046\pm0.004$ (bootstrap over grid points), against
 $-1.6954991$ and $-3.0425276$. Fits starting at smaller $H$ are biased by the oscillations.
-\item \emph{No $\log H\log\log H$ term.} A term $x\log H\log\log H$ is not seen: a free fit on $H\ge10^5$ gives $x=-0.012$, which is within the
-oscillations, and since the residual stays below $0.029$ on $[10^6,10^9]$ while $\log H\log\log H$ changes
-by $26.5$, $|x|\lesssim1.1\cdot10^{-3}$.
+\item \emph{No $\log H\log\log H$ term.} A term $x\log H\log\log H$ is not seen. A joint fit of $x$, $b$ and $c$ on
+$H\ge10^5$ gives $x=-0.012$, within the oscillations, but such a fit is degenerate: on this range
+$\log\log H$ changes little, so $x$ is confounded with $b$. With $b$ and $c$ fixed by \eqref{eq:b} and
+\eqref{eq:c}, the residual stays below $0.029$ on $[10^6,10^9]$ while $\log H\log\log H$ changes by $26.5$,
+so $|x|\lesssim1.1\cdot10^{-3}$.
 \item Our values agree with [M2, Table~2] (see Section~\ref{sec:setting}) and with [R, Table~1] to within
 its rounding.
 \end{itemize}
@@ -291,7 +294,7 @@ V\approx1-\frac{\frac18\log^2(2n)+0.673\log(2n)+0.710}{\log^2n}.
 Here $V=\operatorname{Var}T/\mathbb{E}T$ for the ordinary (unweighted) number $T$ of twin pairs starting in
 the window, and his variance formula [R, (2)] contains the same diagonal term $-\Sg/L^2$ as \eqref{eq:var};
 his convention $f_B(h)=0$ for $h\in B-B$ changes nothing here, since $r(2)=0$, and the overlap term of
-[R, (2)] vanishes because $\{0,2,4\}$ is not admissible. So $V$ is exactly \eqref{eq:var} with $x=n^2$,
+[R, (2)] vanishes because $\{0,2,4\}$ is not admissible. So $V$ coincides with \eqref{eq:var} with $x=n^2$,
 $L=2\log n$ and $H=2n+1$, and \eqref{eq:main} gives
 \begin{equation}\label{eq:oursrios}
 V=1-\frac{\frac18\log^2(H/6)+\frac{L_1}{4}\log(H/6)+\frac{\Sg(1-2c)}{4}}{\log^2n}+o\bigl((\log n)^{-2}\bigr),
@@ -389,8 +392,7 @@ These are checks of the singular-series prediction at $x\le10^{10}$, not of the 
 
 \begin{itemize}
 \item \emph{$\{0,4\}$.} Numerically the analogous sum for cousin primes differs from $\Sigma(H)$ by a
-quantity tending to $0$ ($0.004$ at $H=10^7$), so the second-order term is the same as for twins. This
-agrees with a sketch by the same method.
+quantity tending to $0$ ($0.004$ at $H=10^7$), so the second-order term is the same as for twins. We expect the method of Section~\ref{sec:outline} to explain this, but we have not carried it out.
 \item \emph{$\{0,6\}$.} Here $\mathfrak S_B=2\Sg$. The leading term is confirmed numerically up to
 $H=10^7$; with it fixed, a fit gives the coefficient $-1.430\pm0.006$ of $\log H$. We have no derivation
 for it.
@@ -481,29 +483,52 @@ $w(p)=1/(p-2)$; the series is $\zeta(1+s)E_w(s)$ with $C_2E_w(0)=\frac12$ and $(
 double pole gives $1-\frac12\log(2N)+\frac12(1-\gamma-\log2\pi)$ for the two-sided lattice sum, and the
 passage to the one-sided weight gives the constant of Section~\ref{sec:outline}.
 
+\section*{Data and code}
+\small The Zenodo record of this note contains, besides this PDF, the archive
+\texttt{twin\_variance\_code\_v1.zip} with the following scripts.
+\begin{itemize}\itemsep0pt
+\item \texttt{check\_numbers.py}: recomputes every number and table row in the text.
+\item \texttt{code/sigma.py}: $\Sigma(H)$ exactly, and the constants $b$ and $c$.
+\item \texttt{code/sigma\_seg.py}: $\Sigma(H)$ on the grid $H=6K\le10^9$ (output
+\texttt{sigma\_seg\_K166666667.txt}).
+\item \texttt{code/d4\_data.py}: $\operatorname{Var}N/\mathbb{E}N$ for twin pairs below $10^{10}$ (output
+\texttt{d4\_results.json}); the list of $27.4$ million twin pairs it reads is not included because of its
+size.
+\item \texttt{make\_figs.py}: the figures.
+\end{itemize}
+\normalsize
+
+\section*{Use of AI tools}
+\small The idea of this work is the author's: the initial picture (the polyline of gaps between consecutive
+primes and the figures between it and the line $y=2$), the questions about the areas of these figures and
+their regularity, the decision to study the variance of the number of twin-prime pairs in short windows,
+and the question of its second-order term. The author set the tasks for the autonomous runs, selected the
+results, decided what goes into the note, and checked the work. An AI assistant (Claude, Anthropic [Ant];
+Claude Code, model Claude Opus 5.5, running as an autonomous loop, November--December 2026) carried out the
+derivation (Sections~\ref{sec:result}--\ref{sec:outline}, Appendix~\ref{app}), wrote all code, carried out
+the numerical checks and drafted the text. In addition, the derivation was checked by a separate AI
+reviewer, which recomputed each step with independent code and found no arithmetic, sign or residue
+errors. Every number in the text is recomputed by the script \texttt{check\_numbers.py} included in the
+Zenodo record (see Data and code). No specialist in analytic number theory has checked the derivation.
+\normalsize
+
 \section*{References}
 \begin{description}\small
+\item[{[Ant]}] Anthropic, \emph{Claude} (AI assistant), \url{https://claude.ai}, accessed December 2026.
 \item[{[M1]}] K.~L.~Merdy, \emph{A weighted singular-series asymptotic for translated twin prime pairs},
-preprint, Zenodo, \href{https://doi.org/10.5281/zenodo.24573213}{doi:10.5281/zenodo.24573213} (v1,
-27 Nov 2026); v2: \href{https://doi.org/10.5281/zenodo.24573765}{doi:10.5281/zenodo.24573765}.
+preprint, Zenodo (27 November 2026); v1:
+\href{https://doi.org/10.5281/zenodo.24573213}{doi:10.5281/zenodo.24573213}, v2:
+\href{https://doi.org/10.5281/zenodo.24573765}{doi:10.5281/zenodo.24573765}.
 \item[{[M2]}] K.~L.~Merdy, \emph{The cumulant structure of the weighted singular series for translated twin
-prime pairs}, preprint, Zenodo, \href{https://doi.org/10.5281/zenodo.24663574}{doi:10.5281/zenodo.24663574}
-(30 Nov 2026).
+prime pairs}, preprint, Zenodo (30 November 2026);
+\href{https://doi.org/10.5281/zenodo.24663574}{doi:10.5281/zenodo.24663574}.
 \item[{[MS]}] H.~L.~Montgomery, K.~Soundararajan, \emph{Primes in short intervals}, Comm.\ Math.\ Phys.\
-252 (2004) 589--617, arXiv:math/0409258.
+\textbf{252} (2004), 589--617; arXiv:math/0409258.
 \item[{[R]}] Z.~Rios, \emph{Variance of prime $k$-tuples in short intervals: a singular-series identity,
-the rule $1-\delta^k/k!$, and three applications}, preprint, Zenodo,
-\href{https://doi.org/10.5281/zenodo.24445291}{doi:10.5281/zenodo.24445291} (22 Nov 2026).
+the rule $1-\delta^k/k!$, and three applications}, preprint, Zenodo (22 November 2026);
+\href{https://doi.org/10.5281/zenodo.24445291}{doi:10.5281/zenodo.24445291}.
 \end{description}
 \noindent\small See also V.~Kuperberg, arXiv:2109.03767 and arXiv:2301.06095, and V.~Kuperberg,
 B.~Rodgers, E.~Roditty-Gershon, arXiv:2001.09513, for related sums of singular series.
-
-\section*{Use of AI}
-\small The derivation (Sections~\ref{sec:result}--\ref{sec:outline}, Appendix~\ref{app}) and all code were
-obtained with an AI assistant (Claude, Anthropic), on tasks set by the author. The derivation was checked by
-a separate AI reviewer, which recomputed each step with its own code and found no arithmetic, sign or residue
-errors. Every number in the text was recomputed by the attached script \texttt{check\_numbers.py}, which also
-checks that each quotation from [M1, M2, R] occurs verbatim in the source. No specialist has checked the
-derivation.
 
 \end{document}

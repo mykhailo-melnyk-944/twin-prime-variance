@@ -19,7 +19,7 @@ compares it with the empirical formula of Rios, and with all twin pairs below 10
 
 | file | what |
 |---|---|
-| `twin_variance_note_v1.pdf` | the note (version 1) |
+| `Melnyk_twin_variance_v1.pdf` | the note (version 1) |
 | `twin_variance_note.tex` | LaTeX source; build with `tectonic twin_variance_note.tex` |
 | `check_numbers.py` → `check_numbers.txt` | recomputes every number in the note and checks that it occurs in the `.tex` |
 | `make_figs.py` | the figures in `img/` |
@@ -35,8 +35,11 @@ papers is skipped here, because the papers themselves are not redistributed (see
 
 ## Use of AI
 
-The derivation and the code were obtained with an AI assistant (Claude, Anthropic) on tasks set by the author,
-and the derivation was checked by a separate AI reviewer. No specialist has checked it.
+The idea of this work is the author's, including the question of the second-order term; the author set the
+tasks, selected the results and checked the work. The derivation, the code and the numerical checks were
+carried out with an AI assistant (Claude, Anthropic), and the derivation was also checked by a separate AI
+reviewer. No specialist in analytic number theory has checked the derivation. Details: section
+"Use of AI tools" of the note.
 
 ## License
 
