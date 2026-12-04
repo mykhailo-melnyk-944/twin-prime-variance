@@ -29,7 +29,7 @@ compares it with the empirical formula of Rios, and with all twin pairs below 10
 | `code/d4_data.py` | Var/E on twin pairs below 10¹⁰, from the list made by `code/make_twins.py` |
 | `data/sigma_seg_K166666667.txt` | exact Σ(H) on the grid H = 6K ≤ 10⁹ |
 | `data/d4_results.json` | Var/E of twin-pair counts, both ranges |
-| `twin_variance_code_v1.zip` | the code archive of the Zenodo record: `check_numbers.py`, `check_numbers.txt`, `make_figs.py`, `code/`, `data/`, this README and `LICENSE` |
+| `twin_variance_code_v1.zip` | the code archive of the Zenodo record: `check_numbers.py`, `make_figs.py`, `code/`, `data/`, `twin_variance_note.tex`, `LICENSE` and a short README |
 | `LICENSE`, `LICENSE-text` | licenses: MIT for the code, CC BY 4.0 for the paper |
 
 Reproduce: `pip install numpy mpmath matplotlib`, then `python check_numbers.py > check_numbers.txt`;
