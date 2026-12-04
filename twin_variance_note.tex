@@ -19,7 +19,6 @@
 \setcounter{totalnumber}{4}
 
 \numberwithin{equation}{section}
-\newtheorem*{claim}{Claim (formal derivation)}
 \newtheorem{conjecture}{Conjecture}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
@@ -66,7 +65,7 @@ carried out.
 
 Under a uniform Hardy--Littlewood conjecture (Conjecture~\ref{conj:hl} below) the ratio $\operatorname{Var}N/\mathbb{E}N$ reduces to the
 weighted sum of singular series $\Sigma(H)$ of Section~\ref{sec:setting}, and it tends to $1-\theta^2/2$
-for windows $H=x^\theta$. Rios [R] stated the general rule $1-\delta^k/k!$, gave an exact Fourier identity
+for windows $H=x^\theta$, $0<\theta<1/2$. Rios [R] stated the general rule $1-\delta^k/k!$, gave an exact Fourier identity
 for the sum, and computed $\Sigma(H)$ up to $H=10^{11}$; a fit on $10^4\le H\le 10^{10}$ gives the second
 coefficient only numerically, and turns it into an empirical formula for the variance in the windows
 $[n^2,(n+1)^2)$ [R, \S4, (3)], which he checked against twin-prime counts near $n=10^6$. Merdy proposed a
@@ -119,6 +118,8 @@ for $\mathcal{D}=\{0,2\}$ and uniformly for $\mathcal{D}=\{0,2,h,h+2\}$, $1\le h
 \Sigma(H)=\sum_{h\le H}\Bigl(1-\frac hH\Bigr)\bigl(r(h)-1\bigr),\qquad
 r(h)=\frac{\mathfrak{S}(\{0,2,h,h+2\})}{\Sg^{2}}.
 \end{equation}
+With the error term of Conjecture~\ref{conj:hl}, \eqref{eq:var} holds for $H\le x^{1/2-\varepsilon}$; for
+larger $H$ we use \eqref{eq:var} as a heuristic.
 The term $-\rho$ is the diagonal contribution $\sum_n p_n(1-p_n)=\mathbb{E}N\,(1-\rho)$; it also appears
 in [R, (2)]. The local factors at $p=2,3$ vanish unless $6\mid h$, and a direct computation of the local
 factors gives
@@ -137,7 +138,8 @@ identity to $10^{-12}$.
 
 \section{Result}\label{sec:result}
 
-\begin{claim}
+\begin{conjecture}[supported by the formal derivation of Section~\ref{sec:outline} and the numerical checks
+of Section~\ref{sec:numerics}]\label{conj:sigma}
 As $H\to\infty$, with $\Hp=H/6$,
 \begin{equation}\label{eq:main}
 \Sigma(H)=-\frac{(\log \Hp)^2}{4\Sg}+b\log \Hp+c+o(1),
@@ -159,7 +161,10 @@ with $\gamma_1$ the first Stieltjes constant. Numerically,
 \prod_{p\ge5}\Bigl(1-\frac1{(p-2)^2}\Bigr)=0.8198024,
 \]
 so the last term of \eqref{eq:c} equals $-0.9006450$.
-\end{claim}
+\end{conjecture}
+
+\noindent Unlike Conjecture~\ref{conj:hl}, Conjecture~\ref{conj:sigma} is a statement about an explicit
+arithmetic function; no hypothesis about primes is involved.
 
 The word \emph{formal} matters: the gaps are listed at the end of Section~\ref{sec:outline}.
 
@@ -316,7 +321,8 @@ V=1-\frac{\frac18\log^2(H/6)+\frac{L_1}{4}\log(H/6)+\frac{\Sg(1-2c)}{4}}{\log^2n
 \qquad \frac{\Sg(1-2c)}{4}=2.3386 .
 \end{equation}
 Taking $H=2n$ (the difference is $O(1/n)$) and expanding in $\log(2n)$ or in $\log n$ gives
-Table~\ref{tab:rios}.
+Table~\ref{tab:rios}. Here $H\approx2x^{1/2}$ lies just beyond the range $H\le x^{1/2-\varepsilon}$ of
+Conjecture~\ref{conj:hl}, so this comparison checks \eqref{eq:var} used as a heuristic.
 
 \begin{table}[tbp]
 \centering
@@ -401,7 +407,9 @@ above the data; with it the difference is $1.3\sigma$.
 indistinguishable; at $H=10^2$ the residual of \eqref{eq:main} is still large.
 \end{itemize}
 
-These are checks of the singular-series prediction at $x\le10^{10}$, not of the limit law itself.
+These are checks of the singular-series prediction at $x\le10^{10}$, not of the limit law itself. Where
+$H>x^{1/2}$ (in Table~\ref{tab:var}, $H\ge10^5$ in both ranges), they check \eqref{eq:var} used as a
+heuristic.
 
 \section{Other patterns and open problems}\label{sec:open}
 
