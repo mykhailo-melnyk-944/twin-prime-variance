@@ -38,11 +38,12 @@ papers is skipped here, because the papers themselves are not redistributed (see
 
 ## Use of AI
 
-The idea of this work is the author's, including the question of the second-order term; the author set the
-tasks, selected the results and checked the work. The derivation, the code and the numerical checks were
-carried out with an AI assistant (Claude, Anthropic), and the derivation was also checked by a separate AI
-reviewer. No specialist in analytic number theory has checked the derivation. Details: section
-"Use of AI tools" of the note.
+The idea and the direction of this work are the author's, including the question of the second-order term.
+The author led the work: he set the tasks and chose the directions for the autonomous runs of the assistant,
+selected the results, decided what goes into the note, and checked all of the work. Following these tasks,
+an AI assistant (Claude, Anthropic) carried out the derivation, wrote the code, carried out the numerical
+checks and drafted the text; the derivation was also checked by a separate AI reviewer, which recomputed
+each step with independent code. Details: section "Use of AI tools" of the note.
 
 ## License
 
