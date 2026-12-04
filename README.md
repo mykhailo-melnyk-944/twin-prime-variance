@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24834929.svg)](https://doi.org/10.5281/zenodo.24834929)
+
 # The second-order term in the variance of twin-prime counts in short windows
 
 Mykhailo Melnyk — Version 1, December 2026.
@@ -44,6 +46,11 @@ selected the results, decided what goes into the note, and checked all of the wo
 an AI assistant (Claude, Anthropic) carried out the derivation, wrote the code, carried out the numerical
 checks and drafted the text; the derivation was also checked by a separate AI reviewer, which recomputed
 each step with independent code. Details: section "Use of AI tools" of the note.
+
+## How to cite
+
+Melnyk, M. (2026). The second-order term in the variance of twin-prime counts in short windows:
+a formal derivation and numerical checks (Version v1). Zenodo. https://doi.org/10.5281/zenodo.24834930
 
 ## License
 
