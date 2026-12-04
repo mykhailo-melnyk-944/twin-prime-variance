@@ -1,0 +1,14 @@
+Copyright (c) 2026 Mykhailo Melnyk
+
+The paper "The second-order term in the variance of twin-prime counts in short
+windows: a formal derivation and numerical checks" -- the files
+
+  twin_variance_note.tex
+  Melnyk_twin_variance_v1.pdf
+
+-- is licensed under the Creative Commons Attribution 4.0 International
+License (CC BY 4.0). To view a copy of this license, visit
+https://creativecommons.org/licenses/by/4.0/
+
+The code in this repository (code/, *.py) is licensed separately under the
+MIT License; see LICENSE.

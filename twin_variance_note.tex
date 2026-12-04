@@ -9,6 +9,7 @@
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
+\usepackage{needspace}
 
 \renewcommand{\topfraction}{0.85}
 \renewcommand{\bottomfraction}{0.6}
@@ -19,6 +20,7 @@
 
 \numberwithin{equation}{section}
 \newtheorem*{claim}{Claim (formal derivation)}
+\newtheorem{conjecture}{Conjecture}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 
@@ -62,7 +64,7 @@ question, compared it with twin-prime counts up to $10^{13}$, and noted that a s
 a Montgomery--Soundararajan-type evaluation of the transition range of moduli $q\asymp H$, which he had not
 carried out.
 
-Under a uniform Hardy--Littlewood conjecture the ratio $\operatorname{Var}N/\mathbb{E}N$ reduces to the
+Under a uniform Hardy--Littlewood conjecture (Conjecture~\ref{conj:hl} below) the ratio $\operatorname{Var}N/\mathbb{E}N$ reduces to the
 weighted sum of singular series $\Sigma(H)$ of Section~\ref{sec:setting}, and it tends to $1-\theta^2/2$
 for windows $H=x^\theta$. Rios [R] stated the general rule $1-\delta^k/k!$, gave an exact Fourier identity
 for the sum, and computed $\Sigma(H)$ up to $H=10^{11}$; a fit on $10^4\le H\le 10^{10}$ gives the second
@@ -72,7 +74,8 @@ proof of the leading term with error $O(\log H(\log\log 3H)^4)$ [M1], and in [M2
 cumulants: the two- and three-point parts contribute only to the coefficient of $\log H$, and he writes that
 the $\log H$ coefficient of the remaining four-point part ``is not determined'' at present [M2, \S1, \S5].
 
-\paragraph{What is new.}
+\needspace{6\baselineskip}
+\paragraph{What is new.} The note contains three new items.
 \begin{enumerate}
 \item A closed form for the second-order coefficient, $b=-(2\gamma-1+\log24\pi)/(2\Sg)$, and an explicit
 constant $c$, obtained by a \emph{formal derivation}, not a proof
@@ -94,8 +97,20 @@ $\Sigma(H)$ with nothing fitted (Section~\ref{sec:numerics}).
 
 \section{Setting}\label{sec:setting}
 
-Let $L=\log x$ and $\Sg=2C_2=1.3203236$. A uniform Hardy--Littlewood conjecture for the four-tuples
-$\{n,n+2,n+h,n+h+2\}$, averaged over $x$, gives
+Let $L=\log x$ and $\Sg=2C_2=1.3203236$. All statements about primes in this note are conditional on the
+following conjecture.
+
+\begin{conjecture}[uniform Hardy--Littlewood]\label{conj:hl}
+For a finite set $\mathcal{D}$ of integers let $\pi_{\mathcal{D}}(x)$ be the number of $n\le x$ such that
+$n+d$ is prime for every $d\in\mathcal{D}$. For every $\varepsilon>0$,
+\[
+\pi_{\mathcal{D}}(x)=\mathfrak{S}(\mathcal{D})\int_2^x\frac{dt}{(\log t)^{|\mathcal{D}|}}
++O\bigl(x^{1/2+\varepsilon}\bigr)
+\]
+for $\mathcal{D}=\{0,2\}$ and uniformly for $\mathcal{D}=\{0,2,h,h+2\}$, $1\le h\le x$.
+\end{conjecture}
+
+\noindent Conjecture~\ref{conj:hl} for the four-tuples $\{n,n+2,n+h,n+h+2\}$, averaged over $x$, gives
 \begin{equation}\label{eq:var}
 \frac{\operatorname{Var}N}{\mathbb{E}N}=1-\rho+2\rho\,\Sigma(H),\qquad
 \rho=\frac{\mathbb{E}N}{H}\approx\frac{\Sg}{L^2},
@@ -113,7 +128,7 @@ r(h)=6C\prod_{\substack{p\mid h\\ p\ge5}}\frac{p-2}{p-4}\prod_{\substack{p\mid h
 \end{equation}
 with $C=\prod_{p\ge5}\bigl(1-4/(p-2)^2\bigr)=0.3968803638$. Thus $\Sigma(H)$ is the Ces\`aro mean of an
 explicit arithmetic function. Its asymptotics do not depend on any hypothesis about primes; only the step
-to \eqref{eq:var} uses Hardy--Littlewood.
+to \eqref{eq:var} uses Conjecture~\ref{conj:hl}.
 
 On the lattice $h=6i$ put $g(i)=r(6i)/6$, $w_N(i)=\max(1-|i|/N,0)$ and
 $B(N)=\sum_{0<|i|<N}w_N(i)\bigl(g(i)-1\bigr)$. This is the sum studied in [M1, M2], and
@@ -275,8 +290,8 @@ its rounding.
 
 \section{Variance and data}\label{sec:data}
 
-With $\rho=\Sg/L^2$ and $\theta'=\log(H/6)/L$, \eqref{eq:var} and \eqref{eq:main} give, under the
-Hardy--Littlewood conjecture,
+With $\rho=\Sg/L^2$ and $\theta'=\log(H/6)/L$, \eqref{eq:var} and \eqref{eq:main} give, under
+Conjecture~\ref{conj:hl},
 \begin{equation}\label{eq:varas}
 \frac{\operatorname{Var}N}{\mathbb{E}N}=1-\frac{\theta'^2}{2}-(2\gamma-1+\log24\pi)\frac{\theta'}{L}
 +\frac{\Sg(2c-1)}{L^2}+o(L^{-2}).
@@ -491,9 +506,11 @@ passage to the one-sided weight gives the constant of Section~\ref{sec:outline}.
 \item \texttt{code/sigma.py}: $\Sigma(H)$ exactly, and the constants $b$ and $c$.
 \item \texttt{code/sigma\_seg.py}: $\Sigma(H)$ on the grid $H=6K\le10^9$ (output
 \texttt{sigma\_seg\_K166666667.txt}).
-\item \texttt{code/d4\_data.py}: $\operatorname{Var}N/\mathbb{E}N$ for twin pairs below $10^{10}$ (output
-\texttt{d4\_results.json}); the list of $27.4$ million twin pairs it reads is not included because of its
+\item \texttt{code/make\_twins.py}: the list of $27.4$ million twin pairs below $10^{10}$ (segmented sieve,
+output \texttt{data/twin\_pairs\_1e10.npy}, about $220$ MB); the list itself is not included because of its
 size.
+\item \texttt{code/d4\_data.py}: $\operatorname{Var}N/\mathbb{E}N$ for twin pairs below $10^{10}$ from this
+list (output \texttt{d4\_results.json}).
 \item \texttt{make\_figs.py}: the figures.
 \end{itemize}
 \normalsize

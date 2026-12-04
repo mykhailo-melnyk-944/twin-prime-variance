@@ -1,6 +1,6 @@
 """D4: Var/E of twin-pair counts in disjoint windows of length H, ranges [1e8,1e9], [1e9,1e10].
 
-Pairs n with n, n+2 prime; n = t2 - 2 from data/figury (read only).
+Pairs n with n, n+2 prime: data/twin_pairs_1e10.npy from make_twins.py (else n = t2 - 2 from data/figury).
 E_j = c * S2 * int_{window} dt/ln^2 t (c fitted per range: sum N = sum E).
 Var/E = sum (N_j - E_j)^2 / sum E_j * n/(n-1);  error: block bootstrap over consecutive windows.
 Predictions pooled over windows (sum_j E_j V_j / sum_j E_j):
@@ -23,7 +23,12 @@ FIG = os.path.normpath(os.path.join(HERE, "..", "data", "figury"))
 OUT = os.path.normpath(os.path.join(HERE, "..", "data"))
 
 
+TWINS = os.path.normpath(os.path.join(HERE, "..", "data", "twin_pairs_1e10.npy"))  # from make_twins.py
+
+
 def load_pairs():
+    if os.path.exists(TWINS):
+        return np.load(TWINS)
     parts = []
     for lo in range(10):
         names = {0: "figs_0e00_1e09.npz", 9: "figs_9e09_1e10.npz"}

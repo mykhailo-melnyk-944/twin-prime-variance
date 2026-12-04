@@ -25,9 +25,12 @@ compares it with the empirical formula of Rios, and with all twin pairs below 10
 | `make_figs.py` | the figures in `img/` |
 | `code/sigma.py` | exact Σ(H) and the constants |
 | `code/sigma_seg.py` | segmented computation of Σ(6K) up to H = 10⁹ (`python code/sigma_seg.py 166666667 5000000 1500`, ≈3 min) |
-| `code/d4_data.py` | Var/E on twin pairs below 10¹⁰ (needs the list of twin pairs in `data/figury/`, not included: 27.4 million pairs) |
+| `code/make_twins.py` | the list of the 27.4 million twin pairs below 10¹⁰ (`python code/make_twins.py`, ≈3 min; writes `data/twin_pairs_1e10.npy`, ≈220 MB, not included) |
+| `code/d4_data.py` | Var/E on twin pairs below 10¹⁰, from the list made by `code/make_twins.py` |
 | `data/sigma_seg_K166666667.txt` | exact Σ(H) on the grid H = 6K ≤ 10⁹ |
 | `data/d4_results.json` | Var/E of twin-pair counts, both ranges |
+| `twin_variance_code_v1.zip` | the code archive of the Zenodo record: `check_numbers.py`, `check_numbers.txt`, `make_figs.py`, `code/`, `data/`, this README and `LICENSE` |
+| `LICENSE`, `LICENSE-text` | licenses: MIT for the code, CC BY 4.0 for the paper |
 
 Reproduce: `pip install numpy mpmath matplotlib`, then `python check_numbers.py > check_numbers.txt`;
 the last lines must read `ALL NUMBERS AND TABLE ROWS FOUND IN TEX`. The check of quotations from the cited
@@ -43,4 +46,4 @@ reviewer. No specialist in analytic number theory has checked the derivation. De
 
 ## License
 
-Text, figures, code and data: [CC BY 4.0](LICENSE).
+Code: MIT ([LICENSE](LICENSE)). Paper (TeX and PDF): CC BY 4.0 ([LICENSE-text](LICENSE-text)).

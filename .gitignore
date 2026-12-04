@@ -2,3 +2,4 @@ twin_variance_note.pdf
 *.log
 __pycache__/
 *.npz
+*.npy
